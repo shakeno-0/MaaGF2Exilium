@@ -33,5 +33,10 @@
                 "Click tile"
             ]
         }
+    },
+    "点击通信中图片跳过角色对话-通用战斗": {
+        "expected": [
+            "In Communication"
+        ]
     }
 }
