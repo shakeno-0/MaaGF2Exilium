@@ -8,7 +8,7 @@
             "[JumpBack]clickBackButton",
             "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]指挥官等级提升-通用",
-            "[JumpBack]退出活动层-活动层通用",
+            "[JumpBack]CrewDeck-Exit",
             "[JumpBack]StartGame"
         ]
     },
@@ -47,6 +47,7 @@
     "clickBackButton": {
         "recognition": "TemplateMatch",
         "template": [
+            "公用按钮组件/返回上一页_white_v2.png",
             "公用按钮组件/返回上一页_gray_v2.png",
             "公用按钮组件/返回上一页_black_v2.png"
         ],
