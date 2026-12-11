@@ -8,7 +8,7 @@
                 60,
                 64
             ],
-            "badge_threshold": 0.8
+            "badge_threshold": 0.7
         }
     },
     "TimeLimitedEvents-StageProgress-AllStagesCleared": {
