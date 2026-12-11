@@ -22,5 +22,29 @@
             "^Story$",
             "^Supply$"
         ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
+        "doc": "Heroic Mode button on the story stage map (EN label is 'Heroic Mode'). The status inside the dialog is Inactive / Active",
+        "expected": [
+            "^Heroic Mode$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
+        "doc": "The Heroic Mode dialog shows 'Active': click the switch next to the status text to turn it off",
+        "expected": [
+            "^Active$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
+        "doc": "The Heroic Mode dialog shows 'Inactive': close it with the top-right X",
+        "expected": [
+            "^Inactive$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
+        "doc": "The Heroic Mode switch still reads Active after two clicks: stop the task instead of pushing stages with it enabled",
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: the Heroic Mode switch could not be turned off, so the task has stopped. Please turn it off manually and run again.</span>"
+        }
     }
 }

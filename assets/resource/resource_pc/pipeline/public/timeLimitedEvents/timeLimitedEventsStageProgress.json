@@ -73,6 +73,59 @@
             70
         ]
     },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
+        "doc": "PC 端英雄难度入口在地图右下角（实测 1280×720，OCR 框约 x=889..960, y=668..690）",
+        "roi": [
+            840,
+            645,
+            170,
+            50
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
+        "doc": "PC 端弹窗右下角的状态文字约 x=940..994, y=562..586；同一行的开关在 x≈1012, y≈574",
+        "roi": [
+            920,
+            548,
+            90,
+            45
+        ],
+        "target": [
+            1012,
+            574
+        ],
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                920,
+                548,
+                90,
+                45
+            ]
+        }
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
+        "doc": "PC 端弹窗右上角的关闭按钮在 x≈1058, y≈148（状态栏右侧那个 × 属于开关控件，不是关闭）",
+        "roi": [
+            920,
+            548,
+            90,
+            45
+        ],
+        "target": [
+            1058,
+            148
+        ],
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                210,
+                140,
+                850,
+                450
+            ]
+        }
+    },
     "TimeLimitedEvents-LargeStageProgress-StoryTab": {
         "doc": "PC 端右下角剧情/物资页签位置固定（1280×720 实测），改成固定坐标点击，不再 OCR 页签文字",
         "recognition": "DirectHit",

@@ -575,13 +575,98 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-Story": {
-        "doc": "剧情推图的起点（调用前已站在剧情关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。",
+        "doc": "剧情推图的起点（调用前已站在剧情关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。推图前先把英雄难度关掉：开着会降低自动战斗通关率，而且通关标记和普通难度不一样。",
         "next": [
             "TimeLimitedEvents-Page-Activity",
             "TimeLimitedEvents-StageProgress-AllStagesCleared",
+            "[JumpBack]TimeLimitedEvents-StageProgress-HeroDifficultyOpen",
             "[JumpBack]TimeLimitedEvents-StageProgress-StoryScrollStart",
             "TimeLimitedEvents-StageProgress-StoryLoop"
         ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
+        "doc": "剧情关卡地图右下角的「英雄难度」入口。点开后按弹窗里的状态决定是否关闭；活动没有这个入口时不命中，直接继续推图。max_hit 保证 [JumpBack] 回来后不会重复打开。",
+        "recognition": "OCR",
+        "expected": [
+            "^英雄难度$"
+        ],
+        "roi": [
+            720,
+            640,
+            200,
+            55
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-StageProgress-HeroDifficultyOn",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyOff",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyDone"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
+        "doc": "英雄难度弹窗右下角显示「开启中」",
+        "recognition": "OCR",
+        "expected": [
+            "^开启中$"
+        ],
+        "roi": [
+            988,
+            600,
+            105,
+            45
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-HeroDifficultySwitch"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultySwitch": {
+        "doc": "从「开启中」状态文字框向右偏移 64px 点开关",
+        "roi": "TimeLimitedEvents-StageProgress-HeroDifficultyOn",
+        "roi_offset": [
+            64,
+            0,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "TimeLimitedEvents-StageProgress-HeroDifficultyOff",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyStuck"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
+        "doc": "英雄难度弹窗右下角显示「未开启」：点弹窗右上角的关闭按钮回到关卡地图。",
+        "recognition": "OCR",
+        "expected": [
+            "^未开启$"
+        ],
+        "roi": [
+            988,
+            600,
+            105,
+            45
+        ],
+        "target": [
+            1167,
+            96
+        ],
+        "next": [
+            "[JumpBack]clickCloseWindowButton",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyDone"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyDone": {
+        "doc": "英雄难度入口/弹窗处理完的命中收尾，交回推图起点继续。"
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
+        "doc": "英雄难度开关点了两次仍显示「开启中」：英雄难度会降低自动战斗通关率，终止任务并提示手动处理",
+        "action": "StopTask",
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活动推图：英雄难度开关无法关闭，任务终止，请手动关闭后再运行</span>"
+        }
     },
     "TimeLimitedEvents-StageProgress-Material": {
         "doc": "物资推图的起点（调用前已站在物资关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。",
