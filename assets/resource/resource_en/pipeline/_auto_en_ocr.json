@@ -1136,12 +1136,6 @@
             "^Story$"
         ]
     },
-    "TimeLimitedEvents-StageProgress-StoryClaim": {
-        "expected": [
-            "^Story Mode",
-            "^Story$"
-        ]
-    },
     "TimeLimitedEvents-StageProgress-WatchDone": {
         "expected": [
             "^Story Mode",
@@ -1149,9 +1143,6 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
-        "expected": "^Supply"
-    },
-    "TimeLimitedEvents-StageProgress-MaterialClaim": {
         "expected": "^Supply"
     },
     "TimeLimitedEvents-StageProgress-BackToActivity": {
@@ -1195,14 +1186,6 @@
             "Complete the preceding stage",
             "hour",
             "minute"
-        ]
-    },
-    "TimeLimitedEvents-StageProgress-StoryClaimTab": {
-        "expected": "^Story$"
-    },
-    "TimeLimitedEvents-StageProgress-ClaimLoop": {
-        "expected": [
-            "^Collection Count$"
         ]
     },
     "TimeLimitedEvents-StageProgress-ClaimButton": {

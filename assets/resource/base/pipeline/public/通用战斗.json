@@ -33,11 +33,28 @@
         "next": [
             "任务完成-通用战斗",
             "任务失败-通用战斗",
-            "整备室补员-通用战斗",
-            "CommonCombat-ManualDeploy",
-            "点击作战开始按钮-通用战斗",
+            "CommonCombat-WaitDeployPage",
             "[JumpBack]点击通信中图片跳过角色对话-通用战斗",
             "[JumpBack]clickCloseWindowButton"
+        ]
+    },
+    "CommonCombat-WaitDeployPage": {
+        "doc": "确认部署页已经加载完：顶部「部署人形 x/y」的总数要到 1 以上。刚进页面会先显示 0/0（部署数据还没加载完），这时点整备室配置抓不到下拉。",
+        "recognition": "OCR",
+        "expected": [
+            "[0-9]+/[1-9][0-9]*"
+        ],
+        "roi": [
+            575,
+            15,
+            80,
+            35
+        ],
+        "action": "DoNothing",
+        "next": [
+            "整备室补员-通用战斗",
+            "CommonCombat-ManualDeploy",
+            "点击作战开始按钮-通用战斗"
         ]
     },
     "点击作战开始按钮-通用战斗": {

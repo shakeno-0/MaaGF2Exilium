@@ -24,25 +24,34 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
-        "doc": "Heroic Mode button on the story stage map (EN label is 'Heroic Mode'). The status inside the dialog is Inactive / Active",
+        "doc": "Heroic Mode button on the story stage map (EN label 'Heroic Mode').",
         "expected": [
             "^Heroic Mode$"
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
-        "doc": "The Heroic Mode dialog shows 'Active': click the switch next to the status text to turn it off",
+        "doc": "The Heroic Mode dialog shows 'Active': the switch is to the right of the status text.",
         "expected": [
             "^Active$"
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
-        "doc": "The Heroic Mode dialog shows 'Inactive': close it with the top-right X",
+        "doc": "The Heroic Mode dialog shows 'Inactive': the close button is the top-right X of the dialog.",
         "expected": [
             "^Inactive$"
         ]
     },
+    "TimeLimitedEvents-StageProgress-ClaimAvailable": {
+        "doc": "Red reminder marker beside the bottom-left collection-reward counter: shown only when at least one tier is claimable."
+    },
+    "TimeLimitedEvents-StageProgress-WaitClaimPage": {
+        "doc": "Collection-reward panel title; only visible after the open animation.",
+        "expected": [
+            "^Collection Count$"
+        ]
+    },
     "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
-        "doc": "The Heroic Mode switch still reads Active after two clicks: stop the task instead of pushing stages with it enabled",
+        "doc": "The Heroic Mode switch was clicked but the status did not become 'Inactive': heroic mode lowers the auto-battle clear rate.",
         "focus": {
             "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: the Heroic Mode switch could not be turned off, so the task has stopped. Please turn it off manually and run again.</span>"
         }

@@ -17,16 +17,21 @@
             560
         ]
     },
-    "TimeLimitedEvents-StageProgress-StoryClaim": {
+    "TimeLimitedEvents-StageProgress-ClaimAvailable": {
+        "doc": "PC 端红点在收集奖励盒数字右上角，位置与模拟器不同（1280×720 实测）。",
         "roi": [
-            500,
-            20,
-            300,
-            70
-        ],
-        "target": [
+            135,
+            625,
             45,
-            665
+            45
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-OpenClaimPanel": {
+        "target_offset": [
+            -38,
+            9,
+            0,
+            0
         ]
     },
     "TimeLimitedEvents-StageProgress-WatchDone": {
@@ -43,18 +48,6 @@
             20,
             300,
             70
-        ]
-    },
-    "TimeLimitedEvents-StageProgress-MaterialClaim": {
-        "roi": [
-            500,
-            20,
-            300,
-            70
-        ],
-        "target": [
-            45,
-            665
         ]
     },
     "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
@@ -74,7 +67,7 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
-        "doc": "PC 端英雄难度入口在地图右下角（实测 1280×720，OCR 框约 x=889..960, y=668..690）",
+        "doc": "PC 端入口在地图右下角，位置与模拟器不同（1280×720 实测）",
         "roi": [
             840,
             645,
@@ -83,7 +76,7 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
-        "doc": "PC 端弹窗右下角的状态文字约 x=940..994, y=562..586；同一行的开关在 x≈1012, y≈574",
+        "doc": "PC 端状态文字与开关在同一行，开关在文字右侧",
         "roi": [
             920,
             548,
@@ -105,7 +98,7 @@
         }
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
-        "doc": "PC 端弹窗右上角的关闭按钮在 x≈1058, y≈148（状态栏右侧那个 × 属于开关控件，不是关闭）",
+        "doc": "PC 端关闭按钮在弹窗右上角（状态栏右侧的 × 属于开关控件，不是关闭）",
         "roi": [
             920,
             548,
